@@ -14,8 +14,14 @@ document.addEventListener('DOMContentLoaded' , () => {
         const storedVal = sessionStorage.getItem(id);
         const element = document.getElementById(id);
 
-         if (storedVal && element){
-        element.value = storedVal;
+        if (storedVal && element){
+        if (element.type == 'checkbox'){
+            element.checked = storedVal === 'true';
+
+        } else{
+            element.value = storedVal;
+        }
+
     }
     });
 });
@@ -41,6 +47,3 @@ document.addEventListener('input' , (e) => {
 
 
 
-export const fieldClear = () => {
-    
-}

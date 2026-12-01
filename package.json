@@ -11,7 +11,7 @@
   "scripts": {
     "tail-build": "tailwindcss -i ./src/input.css -o ./interface/app.css",
     "tail-watch": "tailwindcss -i ./src/input.css -o ./interface/app.css --watch",
-    "start": "nw ."
+    "start": "nw ./"
   },
   "dependencies": {
     "axios": "^1.18.1",
@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
-    "nw": "^0.92.0",
+    "nw": "^0.119.2",
     "tailwindcss": "^4.3.3"
   }
 }

@@ -1,20 +1,21 @@
-
-
-
 /**
- * @description adds a FIN bit to the byte sequence
- * @param {Int} byte
+ * @description check FIN bit in the byte sequence
  */
-
-
-export const finCheck = (byte) => {
-    if (byte != 81){
-        return false;
-    }
-    else{
+export const finCheck = () => {
+    const finBit = document.getElementById('finBit').checked;
+    if (finBit){
         return true;
     }
+    else{
+        return false;
+    }
 }
+/**
+ * 
+ * @param {*} byte 
+ * @description add fin BIT
+ */
+export const addFinBit = (byte) => byte | 0x80; // 8th bit is changed to 1 
 
 /**
  * @description sets the client mask bit to the server
@@ -26,11 +27,7 @@ export const maskBit = () => {
 }
 
 const xorMask = (payload, key) => {
-   return payload.map(
-        (b, i) => b ^ key[i % 4]
-
-        
-    );
+   return payload.map((b, i) => b ^ key[i % 4] );
 }
 
 /**
@@ -43,18 +40,53 @@ export const maskBitKey = (payload) =>
     window.crypto.getRandomValues(key);
     const maskedKey = xorMask(payload, key);
     return { key, maskedKey };
+}   
+/**
+ * @description - rsv byte to tag onto byte 0
+ * @returns - constant 0 binary
+ */
+export const rsv = () =>{
+    return 0x00;
 }
-
 /**
  * @description - convert hexpair packet sequence into binary data to send to server
  * @param {Int} packet - Hexpair websocket sequence
- * @returns - binary value
+ * @returns - unsigned 8 bit integer from the written hex
  */
 
+
 export const toBinary = (packet) => {
-    written = packet.replace(/\s+/g, ''); // remove anything besides the characters
-    const binary = Uint8Array.fromHex(written);
+    let written = packet.replace(/\s+|0x/gi, '');
+
+    if (written.length % 2 !== 0) written = '0' + written;
 
 
-    return binary;
+    return Uint8Array.fromHex(written);
+
+}
+/**
+ * @description converts input to hex and pads 0 until length 2
+ * @param {Int} n 
+ */
+export const hex = (n) => n.toString(16).padStart(2, '0');
+
+/**
+ * 
+ * @param {Int} len 
+ * @returns mask bit based on payload length or an offset check if length over 125
+ */
+export const lengthField = (len) => {
+    if (len <= 125){
+        return hex(maskBit() | len);
+}
+    return hex(maskBit() | 126) + len.toString(16).padStart(4, '0');
+}
+
+/**
+ * @description remap binaryDisplay to Uint8Array for the socket to send the data in a valid format
+ * @param {Int} packet the binary display
+ * @returns {Uint8Array} two character chunk output
+ */
+export const arrayRemap = (packet) =>{
+    return Uint8Array.from(packet.trim().split(/\s+/), b => parseInt(b, 2));
 }

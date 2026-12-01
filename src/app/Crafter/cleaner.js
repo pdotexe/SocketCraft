@@ -7,20 +7,22 @@
 
 export const opcodeValidator = () => 
     {
-    const opCodes = [0x0, 0x1, 0x2, 0x8, 0x9, 0xA];
+    const errorEl = document.getElementById('craftError');
+    const opCodes = [0x0, 0x1, 0x2, 0x8, 0x9];
 
     const opCodeElement = document.getElementById('opcodeInput');
     const rawByte = opCodeElement.value.trim();
-    if(rawByte.toUpperCase() === 'A'){
-        // 0xA is a special case
-    }
-    else if (rawByte === '' || !opCodes.includes(Number(rawByte))) {
+    
+
+    if (rawByte === '' || !opCodes.includes(Number(rawByte))) {
         opCodeElement.style.border = '2px solid red';
+        errorEl.textContent = 'Opcode must be 0x0, 0x1, 0x2, 0x8, or 0x9.'
         return false;
     } else {
         opCodeElement.style.border = '';
     }
 
+   
 
     
   errorEl.textContent = '';
@@ -36,15 +38,23 @@ export const opcodeValidator = () =>
 export const  payloadValidator = () => 
     {
     const payloadElement = document.getElementById('payloadInput');
-    const opCodeVal = Number(document.getElementById('opcodeInput').value);
+    let rawOpCode = document.getElementById('opcodeInput').value.trim().toLowerCase();
+    let opCodeVal;
+    if (rawOpCode === '0xa' || rawOpCode === 'a') {
+        opCodeVal = 10;
+    } else {
+        opCodeVal = Number(rawOpCode);
+    }
+
+    
     const finBit = document.getElementById('finBit').checked;
     const errorEl = document.getElementById('craftError');
-
-    // handle 8, 9, and A opcode requirements
+  
+    // handle 8, 9, and 10 opcode requirements
     switch(opCodeVal){
-        case 0x8:
-        case 0x9: 
-        case 0xA: 
+        case 8:
+        case 9: 
+        case 10: 
             if (!finBit){
                 errorEl.textContent = 'Control packets cannot be fragmented (FIN must be checked)';
                 return false;

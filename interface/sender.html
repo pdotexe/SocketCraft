@@ -10,14 +10,15 @@
     <div class="h-8 w-full flex items-center justify-end gap-2 px-3 shrink-0 [-webkit-app-region:drag]">
     
     
-    <button id="winHide" title="Minimize" class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-zinc-800 hover:text-white transition">
+    
+    <button id="winHide" title="Minimize" class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-zinc-800 hover:text-white transition cursor-pointer">
     <svg xmlns="http://w3.org" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <line x1="5" y1="12" x2="19" y2="12"></line>
     </svg>
   </button>
 
 
-    <button id="winMaximize" title="Maximize" class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-zinc-800 hover:text-white transition">
+    <button id="winMaximize" title="Maximize" class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-zinc-800 hover:text-white transition cursor-pointer">
     <svg xmlns="http://w3.org" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="3" width="15" height="15" rx="2" ry="2"></rect>
     </svg>
@@ -46,8 +47,18 @@
 
 
 
-    <div class="flex-1 overflow-hidden flex flex-col justify-start items-center gap-4 px-4 pt-4 pb-6">
-        <img class="w-36 h-auto" src="../assets/logo.png" alt="XAgent">
+    <div class="flex-1 min-h-0 overflow-y-auto flex flex-col justify-start items-center gap-4 px-4 pt-4 pb-6">
+    <button id="winHelp" 
+    title="Help" 
+    class="[-webkit-app-region:no-drag] mr-auto p-1 rounded hover:bg-zinc-800 transition cursor-pointer" 
+    data-href="https://github.com/pdotexe/socketcrafter/blob/main/readme.md" 
+    onclick="nw.Shell.openExternal(this.dataset.href)">
+
+    <img src="../assets/help.svg" alt="Help" class="w-4 h-4 max-w-none">
+
+    </button>
+    
+    <img class="w-36 h-auto shrink-0" src="../assets/logo.png" alt="XAgent">
 
 
 
@@ -55,12 +66,12 @@
 
         <textarea
             id="packetInput"
-            placeholder="Enter packet hex sequences, seperated by commas"
+            placeholder="Enter packet binary sequences, seperated by commas"
             rows="4"
-            class="w-full max-w-md px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+            class="w-full max-w-md lg:max-w-2xl shrink-0 px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
         ></textarea>
 
-        <div class="w-full max-w-md flex gap-2">
+        <div class="w-full max-w-md lg:max-w-2xl flex gap-2">
             <input
                 type="text"
                 id="hostInput"
@@ -74,35 +85,60 @@
                 class="w-24 px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
         </div>
-        <div class="w-full max-w-md flex items-center gap-6 px-1">
-            <label class="flex items-center gap-2 text-sm font-medium text-gray-300">
-                <input type="checkbox" id="wsScheme" class="w-4 h-4 border-white/20 bg-white/5 text-blue-600 focus:ring-blue-500">
-                ws
-            </label>
-            <label class="flex items-center gap-2 text-sm font-medium text-gray-300">
-                <input type="checkbox"  id="wssScheme" class="w-4 h-4 border-white/20 bg-white/5 text-blue-600 focus:ring-blue-500">
-                wss
-            </label>
-            <label class="flex items-center gap-2 text-sm font-medium text-gray-300">
-                <input type="checkbox" id="loopToggle" class="w-4 h-4 rounded border-white/20 bg-white/5 text-blue-600 focus:ring-blue-500">
-                Loop
-            </label>
+        <div class="w-full max-w-md lg:max-w-2xl flex items-center gap-6 px-1">
+            <select
+                id="scheme"
+                class="w-28 px-3 py-2 bg-white/5 border border-white/20 text-white text-sm rounded-lg shadow-sm cursor-pointer hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+                <option value="ws">ws</option>
+                <option value="wss">wss</option>
+            </select>
+            <select
+                id="sendMode"
+                class="w-28 px-3 py-2 bg-white/5 border border-white/20 text-white text-sm rounded-lg shadow-sm cursor-pointer hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+                <option value="once">Once</option>
+                <option value="loop">Loop</option>
+            </select>
         </div>
 
-        <p id="senderError" class="w-full max-w-md min-h-[1.25rem] text-sm text-red-400"></p>
+        <p id="senderError" class="w-full max-w-md lg:max-w-2xl min-h-[1.25rem] text-sm text-red-400"></p>
 
         <button
             id="sendBtn"
-            class="flex items-center justify-center gap-2 cursor-pointer w-full max-w-md bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow transition duration-200"
+            onClick = "sendToggle()"
+            class="flex items-center justify-center gap-2 cursor-pointer w-full max-w-md lg:max-w-2xl bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow transition duration-200"
         >
         <img src = '../assets/send.png' alt = Send style="width: 20px; height: 20px;">
             Send
         </button>
+
+        <button
+        id = "stopBtn"
+        onClick = "sendToggle()"
+        class="hidden flex items-center justify-center gap-2 cursor-pointer w-full max-w-md lg:max-w-2xl bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg shadow transition duration-200"        >
+        <img src = '../assets/stop.png' alt = Stop style ="width: 20px; height: 20px;">
+             Stop
+        </button>
+
+        <div id = "responseContainer" class="w-full max-w-md lg:max-w-2xl flex-1 min-h-24 flex flex-col">
+            <label class="text-xs font-medium text-gray-400">Response</label>
+            <p id="response" class="w-full flex-1 min-h-0 overflow-y-auto whitespace-pre-wrap break-all px-3 py-1 bg-white/5 border border-white/20 rounded-lg text-sm text-gray-300"></p>
+        </div>
+    </div>
+
+
+     <div id = "footer" class = "w-full py-4 text-center mt-auto">
+        <p class="text-sm text-gray-400">Made with ❤️ by <a class="font-bold text-blue-500" href="https://github.com/pdotexe" onclick = "event.preventDefault(); nw.Shell.openExternal(this.href);">Prestige</a></p>
     </div>
 
     <script type="module">
+        import { auditIP } from '../src/app/validator/auditor.js';
         import * as utils from '../src/utils/handlers.js';
-
+        import * as wss from '../src/app/sender/tls.js';
+        import * as ws from '../src/app/sender/tcp.js';
+        import { ping } from '../src/app/sender/ping.js';
+        window.sendToggle = utils.sendToggle;
 
         const win = nw.Window.get();
         let isMaximized = false;
@@ -133,16 +169,68 @@
         });
 
 
-        /*
-         * @description checkbox validation to ensure both protocols dont check at once
-         * 
-        **/
-        const ws = document.getElementById('wsScheme');
-        const wss = document.getElementById('wssScheme');
 
-        ws.addEventListener('change', () => utils.checkValidate(ws, wss));
-        wss.addEventListener('change', () => utils.checkValidate(wss, ws));
+       
 
+        document.getElementById('sendBtn').addEventListener('click', async () => {
+            
+
+    // get all elememnts
+            const host = document.getElementById('hostInput').value;
+            const port = document.getElementById('portInput').value;
+            const isLooped = document.getElementById('sendMode').value === 'loop'
+            const packetInput = document.getElementById('packetInput').value.trim()
+            const secureToggle = document.getElementById('scheme').value === 'wss';
+            const websocketToggle = document.getElementById("scheme").value === 'ws';
+            let loopId;
+            
+
+        try{
+
+            const check = await auditIP(host, port);
+            if(check){
+            let loopId;
+            if(secureToggle){
+            const socket = await wss.tlsConnect(host, port);
+            if(isLooped){
+            ping(socket);
+            loopId = setInterval(() => {
+                    for (const data of packetInput){
+                        wss.sendTls(socket, data);
+                    }
+                }, 1000);
+                clearInterval(loopId);
+            }
+        }
+        
+            else if(websocketToggle){
+            const tcp = await ws.tcpConnect(host, port);
+            if(isLooped){
+            ping(socket);
+            loopId = setInterval(() => {
+            for(const data of packetInput){
+                ws.sendTcp(socket, data);
+            }
+            }, 1000);
+
+            clearInterval(loopId);  
+            
+        }
+            
+        
+    }
+    
+    
+
+    
+    }
+}
+        catch(err){
+            console.error(err)
+        }
+    
+        
+        });
 
     </script>
 </body>

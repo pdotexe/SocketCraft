@@ -3,7 +3,7 @@
 /**
  * @description checks for ws listener
  * @param ip: address
- * @returns Promise<boolean>
+ * @returns {Promise<boolean>}
  */
 
 
@@ -32,6 +32,7 @@ export function wsChecker(ip, port) {
 /**
  * @description checks for wss listener for TLS encrypted streams
  * @param ip: server address
+ * @returns {Promise<boolean>}
  */
 export function wssChecker(ip, port) {
     return new Promise<boolean>((resolve) => {

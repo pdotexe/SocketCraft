@@ -16,3 +16,9 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
 }
+
+/* dark dropdown list (the open list is drawn by Windows, only colors apply) */
+select option {
+  background: #18181b;
+  color: white;
+}
