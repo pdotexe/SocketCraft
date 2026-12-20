@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <link rel="icon" href="../assets/logo.png">
@@ -8,39 +9,50 @@
 
 <body class="h-screen w-screen flex flex-col bg-zinc-950 font-sans overflow-hidden text-white">
     <div class="h-8 w-full flex items-center justify-end gap-2 px-3 shrink-0 [-webkit-app-region:drag]">
-    
-    
-    
-    <button id="winHide" title="Minimize" class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-zinc-800 hover:text-white transition cursor-pointer">
-    <svg xmlns="http://w3.org" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="5" y1="12" x2="19" y2="12"></line>
-    </svg>
-  </button>
 
 
-    <button id="winMaximize" title="Maximize" class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-zinc-800 hover:text-white transition cursor-pointer">
-    <svg xmlns="http://w3.org" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="15" height="15" rx="2" ry="2"></rect>
-    </svg>
-  </button>
 
-    <button id="winClose" title="Close" class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-red-600 hover:text-white transition">
-    <svg xmlns="http://w3.org" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="18" y1="6" x2="6" y2="18"></line>
-      <line x1="6" y1="6" x2="18" y2="18"></line>
-    </svg>
-  </button>
+        <button id="winHide" title="Minimize"
+            class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-zinc-800 hover:text-white transition cursor-pointer">
+            <svg xmlns="http://w3.org" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        </button>
+
+
+        <button id="winMaximize" title="Maximize"
+            class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-zinc-800 hover:text-white transition cursor-pointer">
+            <svg xmlns="http://w3.org" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="15" height="15" rx="2" ry="2"></rect>
+            </svg>
+        </button>
+
+        <button id="winClose" title="Close"
+            class="[-webkit-app-region:no-drag] p-1 rounded text-zinc-400 hover:bg-red-600 hover:text-white transition">
+            <svg xmlns="http://w3.org" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
 
 
     </div>
     <nav class="navBar">
-         <div class="flex items-center justify-center gap-4 px-6 py-4 bg-black/60 backdrop-blur-md shadow-sm border-b border-white/10">
-            <a href="index.html" class="group relative pb-1 px-1 text-sm font-medium text-gray-300 transition-colors duration-200 hover:text-blue-500">Home
-                <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+        <div
+            class="flex items-center justify-center gap-4 px-6 py-4 bg-black/60 backdrop-blur-md shadow-sm border-b border-white/10">
+            <a href="index.html"
+                class="group relative pb-1 px-1 text-sm font-medium text-gray-300 transition-colors duration-200 hover:text-blue-500">Home
+                <span
+                    class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
             </a>
 
-            <a href="sender.html" class="group relative pb-1 px-1 text-sm font-medium text-gray-300 transition-colors duration-200 hover:text-blue-500">Sender
-                <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+            <a href="sender.html"
+                class="group relative pb-1 px-1 text-sm font-medium text-gray-300 transition-colors duration-200 hover:text-blue-500">Sender
+                <span
+                    class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
             </a>
         </div>
     </nav>
@@ -48,190 +60,87 @@
 
 
     <div class="flex-1 min-h-0 overflow-y-auto flex flex-col justify-start items-center gap-4 px-4 pt-4 pb-6">
-    <button id="winHelp" 
-    title="Help" 
-    class="[-webkit-app-region:no-drag] mr-auto p-1 rounded hover:bg-zinc-800 transition cursor-pointer" 
-    data-href="https://github.com/pdotexe/socketcrafter/blob/main/readme.md" 
-    onclick="nw.Shell.openExternal(this.dataset.href)">
+        <button id="winHelp" title="Help"
+            class="[-webkit-app-region:no-drag] mr-auto p-1 rounded hover:bg-zinc-800 transition cursor-pointer"
+            data-href="https://github.com/pdotexe/socketcrafter/blob/main/readme.md"
+            onclick="nw.Shell.openExternal(this.dataset.href)">
 
-    <img src="../assets/help.svg" alt="Help" class="w-4 h-4 max-w-none">
+            <img src="../assets/help.svg" alt="Help" class="w-4 h-4 max-w-none">
 
-    </button>
-    
-    <img class="w-36 h-auto shrink-0" src="../assets/logo.png" alt="XAgent">
+        </button>
 
+        <img class="w-36 h-auto shrink-0" src="../assets/logo.png" alt="XAgent">
 
 
 
 
-        <textarea
-            id="packetInput"
-            placeholder="Enter packet binary sequences, seperated by commas"
-            rows="4"
-            class="w-full max-w-md lg:max-w-2xl shrink-0 px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
-        ></textarea>
+
+        <textarea id="packetInput" placeholder="Enter packet binary sequences, seperated by commas" rows="4"
+            class="w-full max-w-md lg:max-w-2xl shrink-0 px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"></textarea>
 
         <div class="w-full max-w-md lg:max-w-2xl flex gap-2">
-            <input
-                type="text"
-                id="hostInput"
-                placeholder="Server Address"
-                class="flex-1 px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            >
-            <input
-                type="text"
-                id="portInput"
-                placeholder="Port"
-                class="w-24 px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            >
+            <input type="text" id="hostInput" placeholder="Server Address"
+                class="flex-1 px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            <input type="text" id="portInput" placeholder="Port"
+                class="w-24 px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+            <input type="text" id="pathInput" placeholder="Path"
+                class="w-28 px-4 py-2 bg-white/5 border border-white/20 text-white placeholder-gray-400 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
         </div>
         <div class="w-full max-w-md lg:max-w-2xl flex items-center gap-6 px-1">
-            <select
-                id="scheme"
-                class="w-28 px-3 py-2 bg-white/5 border border-white/20 text-white text-sm rounded-lg shadow-sm cursor-pointer hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            >
+            <select id="scheme"
+                class="w-28 px-3 py-2 bg-white/5 border border-white/20 text-white text-sm rounded-lg shadow-sm cursor-pointer hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                 <option value="ws">ws</option>
                 <option value="wss">wss</option>
             </select>
-            <select
-                id="sendMode"
-                class="w-28 px-3 py-2 bg-white/5 border border-white/20 text-white text-sm rounded-lg shadow-sm cursor-pointer hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            >
+            <select id="sendMode"
+                class="w-28 px-3 py-2 bg-white/5 border border-white/20 text-white text-sm rounded-lg shadow-sm cursor-pointer hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                 <option value="once">Once</option>
                 <option value="loop">Loop</option>
             </select>
         </div>
 
-        <p id="senderError" class="w-full max-w-md lg:max-w-2xl min-h-[1.25rem] text-sm text-red-400"></p>
+        <p id="sendError" class="w-full max-w-md lg:max-w-2xl min-h-[1.25rem] text-sm text-red-400"></p>
 
-        <button
-            id="sendBtn"
-            onClick = "sendToggle()"
-            class="flex items-center justify-center gap-2 cursor-pointer w-full max-w-md lg:max-w-2xl bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow transition duration-200"
-        >
-        <img src = '../assets/send.png' alt = Send style="width: 20px; height: 20px;">
+        <button id="sendBtn"
+            class="flex items-center justify-center gap-2 cursor-pointer w-full max-w-md lg:max-w-2xl bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow transition duration-200">
+            <img src='../assets/send.png' alt=Send style="width: 20px; height: 20px;">
             Send
         </button>
 
-        <button
-        id = "stopBtn"
-        onClick = "sendToggle()"
-        class="hidden flex items-center justify-center gap-2 cursor-pointer w-full max-w-md lg:max-w-2xl bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg shadow transition duration-200"        >
-        <img src = '../assets/stop.png' alt = Stop style ="width: 20px; height: 20px;">
-             Stop
+        <button id="stopBtn"
+            class="hidden flex items-center justify-center gap-2 cursor-pointer w-full max-w-md lg:max-w-2xl bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg shadow transition duration-200">
+            <img src='../assets/stop.png' alt=Stop style="width: 20px; height: 20px;">
+            Stop
         </button>
 
-        <div id = "responseContainer" class="w-full max-w-md lg:max-w-2xl flex-1 min-h-24 flex flex-col">
-            <label class="text-xs font-medium text-gray-400">Response</label>
-            <p id="response" class="w-full flex-1 min-h-0 overflow-y-auto whitespace-pre-wrap break-all px-3 py-1 bg-white/5 border border-white/20 rounded-lg text-sm text-gray-300"></p>
+        <div id="responseContainer"
+            class="w-full max-w-md lg:max-w-2xl flex-1 min-h-24 flex flex-col border border-white/20 rounded-lg overflow-hidden bg-black/40">
+            <div class="flex items-center justify-between px-3 py-1.5 bg-white/5 border-b border-white/10">
+                <span class="text-[11px] font-semibold tracking-wider text-gray-400">RESPONSE</span>
+                <div class="flex items-center gap-1 text-gray-400">
+                    <button id="termClear" title="Clear"
+                        class="p-1 rounded hover:bg-white/10 hover:text-white transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="response"
+                class="flex-1 min-h-0 overflow-y-auto px-3 py-2 font-mono text-xs text-gray-300 whitespace-pre-wrap break-all">
+            </div>
         </div>
     </div>
 
 
-     <div id = "footer" class = "w-full py-4 text-center mt-auto">
-        <p class="text-sm text-gray-400">Made with ❤️ by <a class="font-bold text-blue-500" href="https://github.com/pdotexe" onclick = "event.preventDefault(); nw.Shell.openExternal(this.href);">Prestige</a></p>
+    <div id="footer" class="w-full py-4 text-center mt-auto">
+        <p class="text-sm text-gray-400">Made with ❤️ by <a class="font-bold text-blue-500"
+                href="https://github.com/pdotexe"
+                onclick="event.preventDefault(); nw.Shell.openExternal(this.href);">Prestige</a></p>
     </div>
 
-    <script type="module">
-        import { auditIP } from '../src/app/validator/auditor.js';
-        import * as utils from '../src/utils/handlers.js';
-        import * as wss from '../src/app/sender/tls.js';
-        import * as ws from '../src/app/sender/tcp.js';
-        import { ping } from '../src/app/sender/ping.js';
-        window.sendToggle = utils.sendToggle;
-
-        const win = nw.Window.get();
-        let isMaximized = false;
-
-         win.on('maximize', () => {
-            isMaximized = true;
-        });
-
-        win.on('restore', () => {
-            isMaximized = false;
-        });
-
-        document.getElementById('winMaximize').addEventListener('click', () => {
-            if (isMaximized) {
-                win.restore();
-            } else {
-                win.maximize();
-            }
-        });
-        document.getElementById('winHide').addEventListener('click', () => win.minimize());
-        document.getElementById('winClose').addEventListener('click', () => win.close());
-
-        document.addEventListener('keydown', (event) => {
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "r") {
-                event.preventDefault();
-                nw.Window.get().reload();
-            }
-        });
-
-
-
-       
-
-        document.getElementById('sendBtn').addEventListener('click', async () => {
-            
-
-    // get all elememnts
-            const host = document.getElementById('hostInput').value;
-            const port = document.getElementById('portInput').value;
-            const isLooped = document.getElementById('sendMode').value === 'loop'
-            const packetInput = document.getElementById('packetInput').value.trim()
-            const secureToggle = document.getElementById('scheme').value === 'wss';
-            const websocketToggle = document.getElementById("scheme").value === 'ws';
-            let loopId;
-            
-
-        try{
-
-            const check = await auditIP(host, port);
-            if(check){
-            let loopId;
-            if(secureToggle){
-            const socket = await wss.tlsConnect(host, port);
-            if(isLooped){
-            ping(socket);
-            loopId = setInterval(() => {
-                    for (const data of packetInput){
-                        wss.sendTls(socket, data);
-                    }
-                }, 1000);
-                clearInterval(loopId);
-            }
-        }
-        
-            else if(websocketToggle){
-            const tcp = await ws.tcpConnect(host, port);
-            if(isLooped){
-            ping(socket);
-            loopId = setInterval(() => {
-            for(const data of packetInput){
-                ws.sendTcp(socket, data);
-            }
-            }, 1000);
-
-            clearInterval(loopId);  
-            
-        }
-            
-        
-    }
-    
-    
-
-    
-    }
-}
-        catch(err){
-            console.error(err)
-        }
-    
-        
-        });
-
-    </script>
+    <script type="module" src="sender.js"></script>
 </body>
+
 </html>

@@ -1,6 +1,7 @@
 const tls = require('node:tls');
-
-const sendErr = document.getElementById("sendError");
+import { messages } from './messages.js';
+import { socketKey, handshake } from './handshake.js'
+const e = document.getElementById("sendError");
 
 /**
  * 
@@ -8,18 +9,38 @@ const sendErr = document.getElementById("sendError");
  * @param {Int} port 
  * @param {Int} timeout 
  * @param {Boolean} rejectUnauthorized
- * @returns encrypted socket connection
+ * @returns {Promise<Boolean>} encrypted socket connection
  */
 
-export const tlsConnect  = (host, port = 443, timeout = 6000, rejectUnauthorized = true) => {
+export const tlsConnect  = (host, port, path = '/', timeout = 6000, rejectUnauthorized = true) => {
+    
     return new Promise((resolve, reject) => {
-    const config = { host, port, servername: host, minVersion: 'TLSv1.2', rejectUnauthorized };
-
+    const config = { 
+        host, 
+        port, 
+        servername: host, 
+        minVersion: 'TLSv1.2', 
+        rejectUnauthorized 
+    };
+    
+    
+    
     const socket = tls.connect(config, () =>{
+        const key = socketKey(); 
+        socket.write(handshake(host, path, key));
+         socket.once('data', (res) => {
+            if (!res.toString().startsWith('HTTP/1.1 101')){
+                socket.destroy();
+                e.textContent = 'Server did not upgrade the handshake.';
+                return reject(new Error('Server did not upgrade the handshake.'));
+            }
+
+
         socket.setTimeout(0); // never trigger idle timeout ever
         socket.setKeepAlive(true, 20000); // server gets ACK packet from OS to remind presence after 20s
         resolve(socket);
     });
+});
     
 
 
@@ -27,15 +48,17 @@ export const tlsConnect  = (host, port = 443, timeout = 6000, rejectUnauthorized
 
     socket.once('timeout', () => {
         socket.destroy();
+        e.textContent = 'Server timed out.';
         reject(new Error(`WSS connection to ${host} timed out after ${timeout / 1000} seconds`));
     });
-    socket.once('error', (err) => {
+        socket.once('error', (err) => {
+        e.textContent = messages[err.code] ?? err.message;
         reject(err);
-        sendErr.innerText(err.message);
-    });
     });
     
-}  
+    
+});
+}
 /**
  * 
  * @param {Int} socket socket address
@@ -43,10 +66,13 @@ export const tlsConnect  = (host, port = 443, timeout = 6000, rejectUnauthorized
  */
 
 export const sendTls = (socket, packet) => {
-    const reMap = Uint8Array.from(packet.trim().split(/\s+/), b => parseInt(b, 2)); 
-    if(!(reMap instanceof Uint8Array)) sendErr.innerText = "Improper input format.";
-    if(socket?.writable) socket.write(reMap);
-    
-}
+
+    try {
+        if(socket?.writable) socket.write(packet);
+    }
+    catch (err){
+        e.textContent = err.message;
+    }
+    }
 
 

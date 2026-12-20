@@ -6,7 +6,6 @@ export const sessionHandler = () => {
 const items = ['opcodeInput', 'payloadInput', 'finBit', 'maskBit'];
 
 
-// page reload values ( get from the setItem in sessionstorage)
 document.addEventListener('DOMContentLoaded' , () => {
 
 
@@ -18,7 +17,7 @@ document.addEventListener('DOMContentLoaded' , () => {
         if (element.type == 'checkbox'){
             element.checked = storedVal === 'true';
 
-        } else{
+        } else {
             element.value = storedVal;
         }
 
