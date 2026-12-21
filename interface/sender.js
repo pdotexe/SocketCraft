@@ -3,40 +3,16 @@ import * as wss from '../src/app/sender/tls.js';
 import * as ws from '../src/app/sender/tcp.js';
 import { ping } from '../src/app/sender/ping.js';
 import { listener } from '../src/app/receiver/response.js';
+import { manageWindow } from './window.js'
+import { sessionHandler } from '../src/utils/session.js';
 
-
+sessionHandler();
 
 document.getElementById('termClear').addEventListener('click', () => {
     document.getElementById('response').replaceChildren(); // mbappe special
 });
 
-const win = nw.Window.get();
-let isMaximized = false;
-
-win.on('maximize', () => {
-    isMaximized = true;
-});
-
-win.on('restore', () => {
-    isMaximized = false;
-});
-
-document.getElementById('winMaximize').addEventListener('click', () => {
-    if (isMaximized) {
-        win.restore();
-    } else {
-        win.maximize();
-    }
-});
-document.getElementById('winHide').addEventListener('click', () => win.minimize());
-document.getElementById('winClose').addEventListener('click', () => win.close());
-
-document.addEventListener('keydown', (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "r") {
-        event.preventDefault();
-        nw.Window.get().reload();
-    }
-});
+manageWindow();
 
 const send = document.getElementById('sendBtn');
 const handleClose = (sock) => {
@@ -60,7 +36,7 @@ send.addEventListener('click', async () => {
     const websocketToggle = document.getElementById("scheme").value === 'ws';
 
     try {
-        if (!host || !port) { document.getElementById('sendError').textContent = 'Host and port required.'; return; }
+        if (!host || !port) { document.getElementById('sendError').textContent = 'Address and port required.'; return; }
         if (!path.startsWith('/')) path = '/' + path;
         if (!packetInput.length) return;
         activeSocket?.end();
@@ -117,6 +93,8 @@ send.addEventListener('click', async () => {
         console.error(err)
     }
 });
+
+
 const stop = document.getElementById('stopBtn');
 stop.addEventListener('click', () => {
     clearInterval(loopId);

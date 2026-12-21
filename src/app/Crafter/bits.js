@@ -2,6 +2,7 @@
 
 /**
  * @description parse opCode for cleaning
+ * @returns {Int} number casted opcode input if applicable
  */
 export const parseOpcode = (raw) => {
     raw = raw.trim().toLowerCase();
@@ -9,6 +10,7 @@ export const parseOpcode = (raw) => {
 };
 /**
  * @description check FIN bit in the byte sequence
+ * @returns {Boolean} checked state
  */
 export const finCheck = () => {
     const finBit = document.getElementById('finBit').checked;
@@ -31,9 +33,8 @@ export const addFinBit = (byte) => byte | 0x80; // 8th bit is changed to 1
  * @returns {Int} One byte mask bit.
  */
 
-export const maskBit = () => {
-    return 0x80;
-}
+export const maskBit = () => { return 0x80; }
+
 
 const xorMask = (payload, key) => {
     return payload.map((b, i) => b ^ key[i % 4]);
@@ -54,9 +55,7 @@ export const maskBitKey = (payload) => {
  * @description - rsv byte to tag onto byte 0
  * @returns - constant 0 binary
  */
-export const rsv = () => {
-    return 0x00;
-}
+export const rsv = () => { return 0x00; }
 
 /**
  * @description - convert hexpair packet sequence into binary data to send to server

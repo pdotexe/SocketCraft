@@ -9,26 +9,26 @@ const e = document.getElementById("sendError");
  * @param {Int} port
  * @param {Int} timeout
  */
-export const tcpConnect = (host, port, path = '/', timeout = 6000 ) =>{
+export const tcpConnect = (host, port, path = '/', timeout = 6000) => {
     return new Promise((resolve, reject) => {
         const config = { host, port };
-    
+
 
 
         const socket = net.connect(config, () => {
             const key = socketKey();
             socket.write(handshake(host, path, key));
             socket.once('data', (res) => {
-                if (!res.toString().startsWith('HTTP/1.1 101')){
+                if (!res.toString().startsWith('HTTP/1.1 101')) {
                     socket.destroy();
                     e.textContent = 'Server did not upgrade the handshake.'
                     return reject(new Error('Server did not upgrade the handshake.'))
                 }
 
 
-            socket.setTimeout(0);
-            socket.setKeepAlive(true, 20000);
-            resolve(socket);
+                socket.setTimeout(0);
+                socket.setKeepAlive(true, 20000);
+                resolve(socket);
             });
         });
 
@@ -42,10 +42,10 @@ export const tcpConnect = (host, port, path = '/', timeout = 6000 ) =>{
 
         });
         socket.once('error', (err) => {
-        e.textContent = messages[err.code] ?? err.message;
-        reject(err);
-        
-    });
+            e.textContent = messages[err.code] ?? err.message;
+            reject(err);
+
+        });
     });
 }
 
@@ -60,10 +60,10 @@ export const tcpConnect = (host, port, path = '/', timeout = 6000 ) =>{
 
 export const sendTcp = (socket, packet) => {
 
-    try{
-        if(socket?.writable) socket.write(packet);
+    try {
+        if (socket?.writable) socket.write(packet);
     }
-    catch(err){
+    catch (err) {
         e.textContent = err.message;
     }
 

@@ -15,7 +15,7 @@ export const listener = async (socket, onFrame) => {
  * @param {Array} chunk - buffer chunk to extract binary data from
  * @returns {fin , opcode, length, payload} decoded frame.
  */
-const decoder = (chunk) =>{
+const decoder = (chunk) => {
     const fin = (chunk[0] & 0x80) != 0; // check bit 7 if FIN or not
     const opcode = chunk[0] & 0x0F; // extract last 4 bits and find frame type
     const length = chunk[1] & 0x7F; // ignores MSB which is mask bit, finding length

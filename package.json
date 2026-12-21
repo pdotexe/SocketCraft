@@ -11,6 +11,7 @@
   "scripts": {
     "tail-build": "tailwindcss -i ./src/input.css -o ./interface/app.css",
     "tail-watch": "tailwindcss -i ./src/input.css -o ./interface/app.css --watch",
+    "build": "npm run tail-build && nwbuild --mode=build --version=0.119.2 --flavor=normal --platform=win --arch=x64 --outDir=./dist --cacheDir=./cache \"package.json interface/**/* src/**/* assets/**/* !src/input.css\"",
     "start": "nw ./"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "nw": "^0.119.2",
+    "nw-builder": "^4.28.0",
     "tailwindcss": "^4.3.3"
   }
 }
