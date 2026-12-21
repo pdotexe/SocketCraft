@@ -2,7 +2,7 @@
 
 ![alt text](image.png)
 
-# Usage
+# About
 SocketCraft is a low level websocket debugging and exploitation tool for game server fuzzing, catching edge cases, and assisting in creation of custom WebSocket server implementations. It comes with a simple GUI with different options to send to a server of your choice, bypassing web CORs restrictions
 
 
